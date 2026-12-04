@@ -1,0 +1,102 @@
+{
+  "cases": [
+    {
+      "call": "monitor_health",
+      "args": [
+        "user_123",
+        "heart_rate"
+      ],
+      "setup": [],
+      "expect": {
+        "type": "equals",
+        "value": 72
+      }
+    },
+    {
+      "call": "monitor_health",
+      "args": [
+        "user_456",
+        "blood_pressure"
+      ],
+      "setup": [],
+      "expect": {
+        "type": "equals",
+        "value": "120/80"
+      }
+    },
+    {
+      "call": "connect_caregivers",
+      "args": [
+        "user_123",
+        "emergency"
+      ],
+      "setup": [],
+      "expect": {
+        "type": "equals",
+        "value": "connected"
+      }
+    },
+    {
+      "call": "connect_caregivers",
+      "args": [
+        "user_789",
+        "routine"
+      ],
+      "setup": [],
+      "expect": {
+        "type": "equals",
+        "value": "pending"
+      }
+    },
+    {
+      "call": "schedule_appointments",
+      "args": [
+        "user_123",
+        "2023-10-01",
+        "10:00"
+      ],
+      "setup": [],
+      "expect": {
+        "type": "equals",
+        "value": "scheduled"
+      }
+    },
+    {
+      "call": "schedule_appointments",
+      "args": [
+        "user_456",
+        "2023-10-02",
+        "14:30"
+      ],
+      "setup": [],
+      "expect": {
+        "type": "equals",
+        "value": "scheduled"
+      }
+    },
+    {
+      "call": "monitor_health",
+      "args": [
+        "user_999",
+        "temperature"
+      ],
+      "setup": [],
+      "expect": {
+        "type": "equals",
+        "value": 98.6
+      }
+    },
+    {
+      "call": "connect_caregivers",
+      "args": [
+        "user_101",
+        "specialist"
+      ],
+      "setup": [],
+      "expect": {
+        "type": "equals",
+        "value": "connected"
+      }
+    }
+  ]
+}
