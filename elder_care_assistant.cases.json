@@ -2,101 +2,27 @@
   "cases": [
     {
       "call": "monitor_health",
-      "args": [
-        "user_123",
-        "heart_rate"
-      ],
-      "setup": [],
-      "expect": {
-        "type": "equals",
-        "value": 72
-      }
+      "args": ["user_123", "heart_rate", 72],
+      "setup": [{"call": "register_user", "args": ["user_123", ["555-0100"]]}],
+      "expect": {"type": "field_equals", "field": "status", "value": "normal"}
     },
     {
       "call": "monitor_health",
-      "args": [
-        "user_456",
-        "blood_pressure"
-      ],
-      "setup": [],
-      "expect": {
-        "type": "equals",
-        "value": "120/80"
-      }
+      "args": ["user_123", "heart_rate", 145],
+      "setup": [{"call": "register_user", "args": ["user_123", ["555-0100"]]}],
+      "expect": {"type": "field_equals", "field": "status", "value": "critical"}
     },
     {
       "call": "connect_caregivers",
-      "args": [
-        "user_123",
-        "emergency"
-      ],
-      "setup": [],
-      "expect": {
-        "type": "equals",
-        "value": "connected"
-      }
-    },
-    {
-      "call": "connect_caregivers",
-      "args": [
-        "user_789",
-        "routine"
-      ],
-      "setup": [],
-      "expect": {
-        "type": "equals",
-        "value": "pending"
-      }
+      "args": ["user_456", "emergency"],
+      "setup": [{"call": "register_user", "args": ["user_456", ["555-0200"]]}],
+      "expect": {"type": "field_equals", "field": "response_time", "value": "immediate"}
     },
     {
       "call": "schedule_appointments",
-      "args": [
-        "user_123",
-        "2023-10-01",
-        "10:00"
-      ],
-      "setup": [],
-      "expect": {
-        "type": "equals",
-        "value": "scheduled"
-      }
-    },
-    {
-      "call": "schedule_appointments",
-      "args": [
-        "user_456",
-        "2023-10-02",
-        "14:30"
-      ],
-      "setup": [],
-      "expect": {
-        "type": "equals",
-        "value": "scheduled"
-      }
-    },
-    {
-      "call": "monitor_health",
-      "args": [
-        "user_999",
-        "temperature"
-      ],
-      "setup": [],
-      "expect": {
-        "type": "equals",
-        "value": 98.6
-      }
-    },
-    {
-      "call": "connect_caregivers",
-      "args": [
-        "user_101",
-        "specialist"
-      ],
-      "setup": [],
-      "expect": {
-        "type": "equals",
-        "value": "connected"
-      }
+      "args": ["user_123", "2026-12-15", "10:00"],
+      "setup": [{"call": "register_user", "args": ["user_123", ["555-0100"]]}],
+      "expect": {"type": "field_equals", "field": "status", "value": "scheduled"}
     }
   ]
 }
